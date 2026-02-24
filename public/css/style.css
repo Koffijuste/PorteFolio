@@ -1,0 +1,215 @@
+:root {
+    --bg-color: #050505;
+    --card-bg: #0f0f0f;
+    --text-main: #e0e0e0;
+    --text-muted: #888;
+    --accent-sec: #00ff41; /* Vert Matrix */
+    --accent-ai: #00d8ff;  /* Bleu Cyber */
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, .mono { font-family: var(--font-mono); }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    border-bottom: 1px solid #222;
+    background: rgba(5, 5, 5, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo { font-weight: bold; font-size: 1.2rem; color: var(--accent-sec); }
+.nav-links a { margin-left: 20px; font-size: 0.9rem; }
+.nav-links a:hover { color: var(--accent-ai); text-shadow: 0 0 8px var(--accent-ai); }
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    background: radial-gradient(circle at 80% 20%, rgba(0, 216, 255, 0.05) 0%, transparent 40%);
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+.hero .highlight-sec { color: var(--accent-sec); }
+.hero .highlight-ai { color: var(--accent-ai); }
+.typing-effect { border-right: 2px solid var(--text-main); white-space: nowrap; overflow: hidden; animation: blink 0.7s infinite; }
+
+/* Skills Grid */
+.section { padding: 80px 10%; }
+.section-title { font-size: 2rem; margin-bottom: 40px; border-left: 4px solid var(--accent-sec); padding-left: 15px; }
+.skills-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.skill-box h3 { margin-bottom: 15px; color: var(--accent-ai); }
+.skill-tags span {
+    display: inline-block;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: 5px 10px;
+    margin: 0 5px 5px 0;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+}
+.skill-tags span:hover { border-color: var(--accent-sec); color: var(--accent-sec); }
+
+/* Projects Cards */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.card {
+    background: var(--card-bg);
+    border: 1px solid #222;
+    padding: 25px;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 216, 255, 0.1);
+    border-color: var(--accent-ai);
+}
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 2px; height: 100%;
+    background: linear-gradient(to bottom, var(--accent-sec), var(--accent-ai));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.card:hover::before { opacity: 1; }
+.card-category { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.card h3 { margin: 10px 0; font-size: 1.4rem; }
+.card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+.btn {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid var(--accent-sec);
+    color: var(--accent-sec);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+.btn:hover { background: var(--accent-sec); color: #000; }
+
+/* --- GRILLE COMPÉTENCES 4 COLONNES --- */
+.skills-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* --- CERTIFICATIONS --- */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.cert-card {
+    background: var(--card-bg);
+    border: 1px solid #333;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.cert-card:hover { border-color: var(--accent-sec); transform: translateX(5px); }
+.cert-icon { font-size: 2rem; }
+.cert-info h4 { margin-bottom: 5px; color: #fff; }
+.badge {
+    display: inline-block;
+    background: rgba(0, 255, 65, 0.1);
+    color: var(--accent-sec);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-top: 5px;
+}
+
+/* --- TIMELINE SCOLAIRE --- */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 2px solid #333;
+}
+.timeline-item {
+    margin-bottom: 40px;
+    position: relative;
+}
+.timeline-marker {
+    position: absolute;
+    left: -36px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-ai);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-ai);
+}
+.timeline-content h3 { color: #fff; margin-bottom: 10px; }
+.timeline-content p { color: var(--text-muted); margin-bottom: 10px; }
+
+/* --- AMBITIONS & INTERETS --- */
+.split-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+.goals-list {
+    list-style: none;
+}
+.goals-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #222;
+    color: var(--text-main);
+}
+.interests-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.interest-item {
+    background: #111;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid #222;
+}
+.interest-item .icon { display: block; font-size: 1.5rem; margin-bottom: 5px; }
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+    .split-section { grid-template-columns: 1fr; }
+    .skills-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Footer */
+footer { text-align: center; padding: 40px; border-top: 1px solid #222; color: var(--text-muted); font-size: 0.8rem; }
+
+/* Animations */
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .skills-container { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+    nav { padding: 20px; }
+}

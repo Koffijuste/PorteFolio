@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Ingénieur Réseau & Sec</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">&lt;Koffi Maxime /&gt;</div>
+        <div class="nav-links">
+            <a href="#skills">Compétences</a>
+            <a href="#certifications">Certifs</a>
+            <a href="#projects">Projets</a>
+            <a href="#school">Scolaire</a>
+            <a href="#ambitions">Futur</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <p class="mono" style="color: var(--accent-sec);">> Initialisation du profil...</p>
+        <h1>Ingénieur <span class="highlight-sec">Réseau</span> & <span class="highlight-ai">Sécurité</span></h1>
+        <p style="max-width: 600px; margin-top: 20px; color: var(--text-muted);">
+            Expertise en administration systèmes, télécommunications et sécurisation des infrastructures intelligentes.
+        </p>
+        <div style="margin-top: 30px;">
+            <a href="#contact" class="btn">Initialiser Contact</a>
+            <a href="/public/img/Koffi_CV.pdf" class="btn" style="border-color: var(--text-muted); color: var(--text-muted); margin-left: 10px;">Télécharger CV</a>
+        </div>
+    </header>
+
+    <!-- COMPÉTENCES -->
+    <section id="skills" class="section">
+        <h2 class="section-title">01. Matrice de Compétences</h2>
+        <div class="skills-grid-4">
+            <!-- Cybersécurité -->
+            <div class="skill-box">
+                <h3 class="mono"><span style="color:var(--accent-sec)">//</span> Cybersécurité</h3>
+                <div class="skill-tags">
+                    <% skills.security.forEach(skill => { %><span><%= skill %></span><% }) %>
+                </div>
+            </div>
+
+            <!-- Intelligence Artificielle -->
+            <div class="skill-box">
+                <h3 class="mono"><span style="color:var(--accent-ai)">//</span> Intelligence Artificielle</h3>
+                <div class="skill-tags">
+                    <% skills.ai.forEach(skill => { %><span><%= skill %></span><% }) %>
+                </div>
+            </div>
+
+            <!-- Réseaux & Télécoms -->
+            <div class="skill-box">
+                <h3 class="mono"><span style="color:#ff9f43">//</span> Réseaux & Télécoms</h3>
+                <div class="skill-tags">
+                    <% skills.network.forEach(skill => { %><span><%= skill %></span><% }) %>
+                </div>
+            </div>
+
+            <!-- Développement Web -->
+            <div class="skill-box">
+                <h3 class="mono"><span style="color:#e056fd">//</span> Développement Web</h3>
+                <div class="skill-tags">
+                    <% skills.webdev.forEach(skill => { %><span><%= skill %></span><% }) %>
+                </div>
+            </div>
+
+            <!-- Administration Système -->
+            <div class="skill-box">
+                <h3 class="mono"><span style="color:#54a0ff">//</span> Administration Système</h3>
+                <div class="skill-tags">
+                    <% skills.sysadmin.forEach(skill => { %><span><%= skill %></span><% }) %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section">
+        <h2 class="section-title">02. Certifications & Accréditations</h2>
+        <div class="cert-grid">
+            <% certifications.forEach(cert => { %>
+                <div class="cert-card">
+                    <div class="cert-icon">🛡️</div>
+                    <div class="cert-info">
+                        <h4><%= cert.name %></h4>
+                        <p class="mono" style="font-size: 0.85rem; color: var(--accent-sec);"><%= cert.issuer %> | <%= cert.year %></p>
+                        <span class="badge"><%= cert.level %></span>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <!-- PROJETS PRO -->
+    <section id="projects" class="section">
+        <h2 class="section-title">03. Projets Professionnels</h2>
+        <div class="projects-grid">
+            <% projects.forEach(project => { %>
+                <div class="card">
+                    <span class="card-category mono"><%= project.category %></span>
+                    <h3><%= project.title %></h3>
+                    <p><%= project.desc %></p>
+                    <div class="skill-tags" style="margin-bottom: 20px;">
+                        <% project.tags.forEach(tag => { %><span style="font-size: 0.7rem;"><%= tag %></span><% }) %>
+                    </div>
+                    <a href="#" class="btn">Voir le code</a>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <!-- PROJETS SCOLAIRES -->
+    <section id="school" class="section">
+        <h2 class="section-title">04. Projets Académiques</h2>
+        <div class="timeline">
+            <% schoolProjects.forEach(proj => { %>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3><%= proj.title %></h3>
+                        <p><%= proj.desc %></p>
+                        <div class="skill-tags">
+                            <% proj.tech.forEach(t => { %><span><%= t %></span><% }) %>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <!-- AMBITIONS & INTERETS -->
+    <section id="ambitions" class="section">
+        <div class="split-section">
+            <div class="half">
+                <h2 class="section-title">05. Objectifs</h2>
+                <ul class="goals-list">
+                    <% ambitions.forEach((amb, index) => { %>
+                        <li class="mono">
+                            <span style="color: var(--accent-sec)">></span> <%= amb %>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+            <div class="half">
+                <h2 class="section-title">06. Centres d'Intérêt</h2>
+                <div class="interests-grid">
+                    <% interests.forEach(int => { %>
+                        <div class="interest-item">
+                            <span class="icon">📡</span> <%= int %>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="mono" style="margin-bottom: 20px;">Prêt à collaborer ?</h2>
+        <p>koffioijuste@gmail.com | +225 05 07 70 78 86</p>
+        <div style="margin-top: 20px;">
+            <a href="https://www.linkedin.com/in/koffi-oi-juste-4534a72a7" class="btn">LinkedIn</a>
+            <a href="https://github.com/koffijuste" class="btn">GitHub</a>
+            <a href="https://wa.me/0507707886" class="btn">Whatsapp</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.7rem; opacity: 0.5;">
+            <span style="height: 50px; width: 50px;">&copy;</span> <%= currentYear %> Fais par Root_404 - Tout droits réserver.
+        </p>
+    </footer>
+
+</body>
+</html>
